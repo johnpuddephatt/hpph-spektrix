@@ -1,13 +1,9 @@
 @extends('layouts.default', ['header_class' => 'text-black'])
 
 @section('content')
-    <div class="bg-sand container pt-36 pb-6 flex flex-row items-end justify-between">
-
-        <h1 class="type-medium lg:type-large">
-            Signup</h1>
-
+    <div class="container flex flex-row items-end justify-between bg-sand pb-6 pt-36">
+        <h1 class="type-medium lg:type-large">Signup</h1>
     </div>
-    <div class="container pt-[4.5rem]">
-        <livewire:signup-form :form="$form" />
-    </div>
+
+    @include('blocks.signup-form', ['form' => $form])
 @endsection

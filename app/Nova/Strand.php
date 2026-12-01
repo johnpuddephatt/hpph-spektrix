@@ -12,6 +12,7 @@ use App\Nova\Flexible\Layouts\PagesLayout;
 use App\Nova\Flexible\Layouts\ProgrammeIntroductionLayout;
 use App\Nova\Flexible\Layouts\ProgrammeSliderLayout;
 use App\Nova\Flexible\Layouts\QuoteLayout;
+use App\Nova\Flexible\Layouts\SignupFormLayout;
 use App\Nova\Flexible\Layouts\SingleMembershipLayout;
 use App\Nova\Flexible\Layouts\TicketSubscriptionGroupLayout;
 use Ebess\AdvancedNovaMediaLibrary\Fields\Images;
@@ -168,6 +169,7 @@ class Strand extends Resource
                     ->addLayout(
                         LinkBannerLayout::class
                     )
+                    ->addLayout(SignupFormLayout::class)
                     ->addLayout(
                         TicketSubscriptionGroupLayout::class
                     )

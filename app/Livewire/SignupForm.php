@@ -31,13 +31,17 @@ class SignupForm extends Component
     /** @var array<int, string> */
     public array $selectedStatements = [];
 
+    /** Centred when the block has no image beside it. */
+    public bool $centred = false;
+
     public bool $submitted = false;
 
     public ?string $formError = null;
 
-    public function mount(SignupFormModel $form): void
+    public function mount(SignupFormModel $form, bool $centred = false): void
     {
         $this->formId = $form->id;
+        $this->centred = $centred;
     }
 
     protected function rules(): array
@@ -84,7 +88,12 @@ class SignupForm extends Component
         // Never trust the ids in the payload: only send options this form actually
         // offers. Without this, a crafted request could assign any Spektrix tag —
         // including internal segmentation tags — to a customer.
-        $tags = array_values(array_intersect($this->selectedTags, $form->tags ?? []));
+        $tags = array_values(array_unique(array_merge(
+            array_intersect($this->selectedTags, $form->tags ?? []),
+            // Read from the form, never the payload: these are applied to
+            // everyone who submits, so the visitor has no say in them.
+            $form->assignedTagIds()
+        )));
         $statements = array_values(
             array_intersect($this->selectedStatements, $form->statements ?? [])
         );
@@ -117,7 +126,7 @@ class SignupForm extends Component
 
         return view('livewire.signup-form', [
             'form' => $form,
-            'tagsByGroup' => $form->tagsByGroup(),
+            'tags' => $form->selectedTags(),
             'statements' => $form->selectedStatements(),
         ]);
     }
