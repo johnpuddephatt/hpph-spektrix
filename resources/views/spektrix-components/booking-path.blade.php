@@ -140,7 +140,7 @@
                                             x-text="instance.start_time">
                                         </div>
 
-                                        <div class="flex items-center gap-x-2 gap-y-0.5">
+                                        <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                                             <x-strand.booking-path />
 
                                             <x-special-event-badge x-show="instance.special_event">

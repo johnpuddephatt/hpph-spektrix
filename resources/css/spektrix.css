@@ -836,3 +836,7 @@ h1.AddCardHeading {
 #ctl00_ContentPlaceHolder_OptionalMessageWikiText a {
     @apply underline;
 }
+
+.Savings {
+    @apply hidden;
+}
