@@ -837,6 +837,7 @@ h1.AddCardHeading {
     @apply underline;
 }
 
-#ctl00_ContentPlaceHolder_RelatedOffersControl_Container {
+#ctl00_ContentPlaceHolder_RelatedOffersControl_Container,
+#ctl00_ContentPlaceHolder_RelatedOffersControl1_Container {
     @apply hidden;
 }

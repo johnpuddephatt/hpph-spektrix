@@ -697,3 +697,4 @@
 1796137846-2031-661193688,1796137846.1657,GET,/nova-api/nova-notifications,Laravel\Nova\Http\Controllers\NotificationIndexController,200,99.004983901978,request
 1796137846-1908-236216691,1796137846.1473,GET,/storage/160/conversions/Screenshot-2023-12-06-at-12.19.36-square.jpg,App\Http\Controllers\PageController@show,404,148.43201637268,request
 1796137846-2030-2130247436,1796137846.1653,GET,/storage/109/conversions/1-Top-image-2.1-100-3-square.jpg,App\Http\Controllers\PageController@show,404,136.28101348877,request
+1796689274-7336-253509888,1796689274.5953,GET,/favicon.ico,App\Http\Controllers\PageController@show,404,481.79817199707,request
